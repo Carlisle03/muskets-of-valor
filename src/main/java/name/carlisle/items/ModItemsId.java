@@ -1,0 +1,14 @@
+package name.carlisle.items;
+
+import name.carlisle.MusketsOfValor;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+
+public class ModItemsId {
+    public static ResourceKey<Item> create(String name) {
+        return ResourceKey.create(Registries.ITEM, MusketsOfValor.id(name));
+    }
+    public static final ResourceKey<Item> FLINTLOCK = create("flintlock");
+    public static final ResourceKey<Item> BULLET = create("bullet");
+}
