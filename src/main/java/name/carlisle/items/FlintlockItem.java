@@ -20,6 +20,8 @@ public class FlintlockItem extends Item {
     public FlintlockItem(Properties properties) {
         super(properties);
     }
+    public static double maxDistance = 45.0D;
+    public static float damage = 10.0F;
 
     public InteractionResult use(Level level, Player user, InteractionHand hand) {
         ItemStack stack = user.getItemInHand(hand);
@@ -34,7 +36,7 @@ public class FlintlockItem extends Item {
                             user.getX(), user.getY(), user.getZ(),
                             SoundEvents.BAT_DEATH,
                             SoundSource.PLAYERS,
-                            1.0F,
+                            0.5F,
                             1.5F
                     );
                 }
@@ -43,6 +45,7 @@ public class FlintlockItem extends Item {
             }
 
             if (!level.isClientSide()) {
+                user.getCooldowns().addCooldown(stack, 60);
                 user.getOffhandItem().shrink(1);
                 stack.set(ModComponents.GUN_AMMO, 1);
             }
@@ -57,9 +60,7 @@ public class FlintlockItem extends Item {
                     0.0, 0.05, 0.0
             );
         } else {
-            user.getCooldowns().addCooldown(stack, 40);
-
-            fireGun(level, user, 65.0D, 16.0F);
+            fireGun(level, user, maxDistance, damage);
 
             level.playSound(
                     null,
@@ -90,13 +91,17 @@ public class FlintlockItem extends Item {
                 user
         ));
 
-        Vec3 entityEnd = blockHit.getType() == HitResult.Type.BLOCK
-                ? blockHit.getLocation()
-                : end;
+        Vec3 entityEnd;
+
+        if (blockHit.getType() == HitResult.Type.BLOCK) {
+            entityEnd = blockHit.getLocation();
+        } else {
+            entityEnd = end;
+        }
 
         AABB bb = user.getBoundingBox().expandTowards(lookAngle.scale(maxDistance)).inflate(1.0D);
 
-        EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, user, start, entityEnd, bb, entity -> true, 0.5F);
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, user, start, entityEnd, bb, entity -> true, 0.15F);
         if (hit != null) {
             hit.getEntity().hurtServer((ServerLevel) level, level.damageSources().generic(), damage);
             level.playSound(
@@ -112,7 +117,7 @@ public class FlintlockItem extends Item {
         ServerLevel serverLevel = (ServerLevel) level;
 
         double distance = start.distanceTo(blockHit.getLocation());
-        double step = 0.25; // Smaller = denser beam
+        double step = 0.25;
 
         for (double d = 0; d <= distance; d += step) {
             Vec3 particlePos = start.add(lookAngle.scale(d));
@@ -126,5 +131,24 @@ public class FlintlockItem extends Item {
                     0
             );
         }
+    }
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return 13;
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        if (stack.getOrDefault(ModComponents.GUN_AMMO, 0) == 1) {
+            return 0x00FF00;
+        } else {
+            return 0xFF0000;
+        }
+
     }
 }

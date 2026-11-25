@@ -3,13 +3,13 @@
 	"id": "muskets-of-valor",
 	"version": "${version}",
 	"name": "Muskets of Valor",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Add simple flintlock guns",
 	"authors": [
-		"Me!"
+		"Carlisle"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://carlisle03.github.io/",
+		"sources": "https://github.com/Carlisle03/muskets-of-valor"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/muskets-of-valor/icon.png",

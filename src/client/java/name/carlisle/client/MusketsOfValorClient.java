@@ -15,7 +15,7 @@ public class MusketsOfValorClient implements ClientModInitializer {
 			if (client.player == null) return;
 
 			boolean shouldZoom = client.player.isCrouching()
-					&& client.player.isHolding(ModItems.FLINTLOCK);
+					&& client.player.isHolding(ModItems.MUSKET);
 
 			if (shouldZoom) {
 				if (originalFov == null) {

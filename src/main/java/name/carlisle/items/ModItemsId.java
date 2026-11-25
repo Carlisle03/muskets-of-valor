@@ -10,5 +10,6 @@ public class ModItemsId {
         return ResourceKey.create(Registries.ITEM, MusketsOfValor.id(name));
     }
     public static final ResourceKey<Item> FLINTLOCK = create("flintlock");
+    public static final ResourceKey<Item> MUSKET = create("musket");
     public static final ResourceKey<Item> BULLET = create("bullet");
 }
