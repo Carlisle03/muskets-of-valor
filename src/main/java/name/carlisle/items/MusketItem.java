@@ -1,5 +1,6 @@
 package name.carlisle.items;
 
+import name.carlisle.MusketsOfValor;
 import name.carlisle.items.components.ModComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -7,6 +8,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
@@ -15,6 +18,8 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 
 public class MusketItem extends Item {
     public MusketItem(Properties properties) {
@@ -22,6 +27,11 @@ public class MusketItem extends Item {
     }
     public static double maxDistance = 115.0D;
     public static float damage = 18.0F;
+
+    public void hurtEnemy(ItemStack itemStack,LivingEntity mob, LivingEntity attacker) {
+        mob.addEffect(new MobEffectInstance(MusketsOfValor.BLEED, 100, ThreadLocalRandom.current().nextInt(1, 3)));
+    }
+
 
     public InteractionResult use(Level level, Player user, InteractionHand hand) {
         ItemStack stack = user.getItemInHand(hand);
@@ -103,7 +113,7 @@ public class MusketItem extends Item {
 
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, user, start, entityEnd, bb, entity -> true, 0.15F);
         if (hit != null) {
-            hit.getEntity().hurtServer((ServerLevel) level, level.damageSources().generic(), damage);
+            hit.getEntity().hurtServer((ServerLevel) level, level.damageSources().playerAttack(user), damage);
             level.playSound(
                     null,
                     user.getX(), user.getY(), user.getZ(),

@@ -19,18 +19,13 @@ public class MusketsOfValorClient implements ClientModInitializer {
 
 			if (shouldZoom) {
 				if (originalFov == null) {
-					// Save the player's normal FOV before zooming
 					originalFov = client.options.fov().get();
 				}
-				// Set FOV to the minimum allowed value (30)
-
 				client.options.fov().set(50);
 			} else if (originalFov != null) {
-				// Restore the player's normal FOV when they stop crouching
 				client.options.fov().set(originalFov);
 				originalFov = null;
 			}
-
 		});
 	}
 }

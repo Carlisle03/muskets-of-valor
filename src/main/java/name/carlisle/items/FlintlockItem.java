@@ -60,7 +60,7 @@ public class FlintlockItem extends Item {
                     0.0, 0.05, 0.0
             );
         } else {
-            fireGun(level, user, maxDistance, damage);
+            fireGun((ServerLevel) level, user, maxDistance, damage);
 
             level.playSound(
                     null,
@@ -76,12 +76,11 @@ public class FlintlockItem extends Item {
         return  InteractionResult.SUCCESS;
     }
 
-    public static void fireGun(Level level, Player user, double maxDistance, float damage) {
+    public static void fireGun(ServerLevel level, Player user, double maxDistance, float damage) {
 
         Vec3 start = user.getEyePosition();
         Vec3 lookAngle = user.getLookAngle();
         Vec3 end = start.add(lookAngle.scale(maxDistance));
-
 
         BlockHitResult blockHit = level.clip(new ClipContext(
                 start,
@@ -94,6 +93,18 @@ public class FlintlockItem extends Item {
         Vec3 entityEnd;
 
         if (blockHit.getType() == HitResult.Type.BLOCK) {
+            Vec3 hitPos = blockHit.getLocation();
+
+            level.sendParticles(
+                    ParticleTypes.ELECTRIC_SPARK,
+                    hitPos.x, hitPos.y, hitPos.z,
+                    50,
+                    0.2, 0.2, 0.2,
+                    0.3
+            );
+        }
+
+        if (blockHit.getType() == HitResult.Type.BLOCK) {
             entityEnd = blockHit.getLocation();
         } else {
             entityEnd = end;
@@ -103,7 +114,7 @@ public class FlintlockItem extends Item {
 
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, user, start, entityEnd, bb, entity -> true, 0.15F);
         if (hit != null) {
-            hit.getEntity().hurtServer((ServerLevel) level, level.damageSources().generic(), damage);
+            hit.getEntity().hurtServer(level, level.damageSources().playerAttack(user), damage);
             level.playSound(
                     null,
                     user.getX(), user.getY(), user.getZ(),
@@ -114,20 +125,17 @@ public class FlintlockItem extends Item {
             );
         }
 
-        ServerLevel serverLevel = (ServerLevel) level;
-
         double distance = start.distanceTo(blockHit.getLocation());
         double step = 0.25;
 
         for (double d = 0; d <= distance; d += step) {
             Vec3 particlePos = start.add(lookAngle.scale(d));
 
-            serverLevel.sendParticles(
-                    ParticleTypes.ELECTRIC_SPARK,
+            level.sendParticles(
+                    ParticleTypes.FLAME,
                     particlePos.x, particlePos.y, particlePos.z,
                     1,
-                    0.0, 0.0,
-                    0.0,
+                    0.3, 0.3, 0.3,
                     0
             );
         }
