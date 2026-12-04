@@ -25,7 +25,8 @@ public class MusketsOfValor implements ModInitializer {
 		LOGGER.info("Forging flintlocks");
 		ModItems.init();
 		ModBlocks.init();
-	}
+    // Register the group.
+    Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ModItems.MOD_TAB_KEY, ModItems.MOD_TAB);	}
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);

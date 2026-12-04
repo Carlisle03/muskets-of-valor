@@ -55,7 +55,7 @@ public class MusketItem extends Item {
             }
 
             if (!level.isClientSide()) {
-                user.getCooldowns().addCooldown(stack, 100);
+                user.getCooldowns().addCooldown(stack, 178);
                 user.getOffhandItem().shrink(1);
                 stack.set(ModComponents.GUN_AMMO, 1);
             }
@@ -133,7 +133,7 @@ public class MusketItem extends Item {
             Vec3 particlePos = start.add(lookAngle.scale(d));
 
             serverLevel.sendParticles(
-                    ParticleTypes.FLAME,
+                    ParticleTypes.ELECTRIC_SPARK,
                     particlePos.x, particlePos.y, particlePos.z,
                     1,
                     0.0, 0.0,

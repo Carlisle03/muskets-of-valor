@@ -1,5 +1,6 @@
 {
   "item.muskets-of-valor.flintlock": "Flintlock",
   "item.muskets-of-valor.bullet": "Bullet",
-  "item.muskets-of-valor.musket": "Musket"
+  "item.muskets-of-valor.musket": "Musket",
+  "modTab.muskets-of-valor": "Muskets Of Valor"
 }
