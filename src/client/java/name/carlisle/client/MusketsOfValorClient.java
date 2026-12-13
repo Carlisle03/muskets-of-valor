@@ -1,10 +1,11 @@
 package name.carlisle.client;
 
+import name.carlisle.MusketsOfValor;
 import name.carlisle.items.ModItems;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.item.ItemStack;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.minecraft.client.particle.GlowParticle;
 
 public class MusketsOfValorClient implements ClientModInitializer {
 	private Integer originalFov = null;
@@ -27,5 +28,7 @@ public class MusketsOfValorClient implements ClientModInitializer {
 				originalFov = null;
 			}
 		});
+
+		ParticleProviderRegistry.getInstance().register(MusketsOfValor.TRACER, GlowParticle.ElectricSparkProvider::new);
 	}
 }

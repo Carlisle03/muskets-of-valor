@@ -11,5 +11,6 @@ public class ModItemsId {
     }
     public static final ResourceKey<Item> FLINTLOCK = create("flintlock");
     public static final ResourceKey<Item> MUSKET = create("musket");
+    public static final ResourceKey<Item> BLUNDERBUSS = create("blunderbuss");
     public static final ResourceKey<Item> BULLET = create("bullet");
 }
