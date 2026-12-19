@@ -1,6 +1,5 @@
 package name.carlisle;
 
-import name.carlisle.blocks.ModBlocks;
 import name.carlisle.effects.BleedEffect;
 import name.carlisle.items.ModItems;
 import net.fabricmc.api.ModInitializer;
@@ -27,7 +26,6 @@ public class MusketsOfValor implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("Forging flintlocks");
 		ModItems.init();
-		ModBlocks.init();
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, MusketsOfValor.id("tracer"), TRACER);
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ModItems.MOD_TAB_KEY, ModItems.MOD_TAB);
 	}
