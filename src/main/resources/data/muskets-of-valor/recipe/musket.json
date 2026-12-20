@@ -2,13 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "F #",
-    " ##",
-    "OO "
+    " #B",
+    "O  "
   ],
   "key": {
     "F": "minecraft:flint_and_steel",
-    "#": "minecraft:iron_ingot",
-    "O": "minecraft:oak_wood"
+    "#": "muskets-of-valor:barrel",
+    "O": "minecraft:oak_wood",
+    "B": "muskets-of-valor:bayonet"
   },
   "result": {
     "id": "muskets-of-valor:musket"

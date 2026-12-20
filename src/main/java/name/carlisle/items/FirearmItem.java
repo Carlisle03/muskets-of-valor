@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
@@ -36,11 +37,11 @@ public class FirearmItem extends Item {
 
     public InteractionResult use(Level level, Player user, InteractionHand hand) {
         ItemStack stack = user.getItemInHand(hand);
-        int remainingBullets = user.getOffhandItem().count();
+        int remainingBullets = user.getInventory().countItem(ModItems.PAPER_CARTRIDGE);
         int count = stack.getOrDefault(ModComponents.GUN_AMMO, 0);
 
         if (count == 0) {
-            if (!user.getOffhandItem().is(ModItems.BULLET)) {
+            if (!user.getInventory().contains(ModItems.PAPER_CARTRIDGE.getDefaultInstance())) {
                 if (!level.isClientSide()) {
                     level.playSound(
                             null,
@@ -54,20 +55,20 @@ public class FirearmItem extends Item {
                 return InteractionResult.FAIL;
             }
             if (!level.isClientSide()) {
-                user.getCooldowns().addCooldown(stack, (int) reloadTime);
                 if (isShotgun) {
-                    if (!(user.getOffhandItem().count() <= 12)) {
-                        user.getOffhandItem().shrink(12);
+                    if (!(user.getInventory().countItem(ModItems.BARREL) <= 12)) {
+                        consumeItem(user, ModItems.PAPER_CARTRIDGE, 12);
                         stack.set(ModComponents.GUN_AMMO, 12);
                     } else {
-                        user.getOffhandItem().shrink(remainingBullets);
+                        consumeItem(user, ModItems.PAPER_CARTRIDGE, remainingBullets);
                         stack.set(ModComponents.GUN_AMMO, remainingBullets);
                     }
                 }
                 if (!isShotgun) {
-                    user.getOffhandItem().shrink(1);
+                    consumeItem(user, ModItems.PAPER_CARTRIDGE, 1);
                     stack.set(ModComponents.GUN_AMMO, 1);
                 }
+                user.getCooldowns().addCooldown(stack, (int) reloadTime);
             }
             return InteractionResult.SUCCESS;
         }
@@ -169,6 +170,38 @@ public class FirearmItem extends Item {
             );
         }
     }
+
+    private static boolean consumeItem(Player player, Item targetItem, int count) {
+        if (player.hasInfiniteMaterials()) {
+            return true;
+        }
+
+        Inventory inv = player.getInventory();
+        int total = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.is(targetItem)) {
+                total += s.getCount();
+            }
+        }
+        if (total < count) {
+            return false;
+        }
+
+        int remaining = count;
+        for (int i = 0; i < inv.getContainerSize() && remaining > 0; i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.is(targetItem)) {
+                int take = Math.min(s.getCount(), remaining);
+                s.shrink(take);
+                remaining -= take;
+            }
+        }
+
+        inv.setChanged();
+        return true;
+    }
+
     @Override
     public boolean isBarVisible(ItemStack stack) {
         return true;

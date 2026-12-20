@@ -11,9 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
@@ -44,12 +42,23 @@ public class ModItems {
             new Item.Properties()
     );
 
+    public static final Item BARREL = ModItems.register(
+            ModItemsId.BARREL,
+            Item::new,
+            new Item.Properties()
+    );
+    public static final Item PAPER_CARTRIDGE = ModItems.register(
+            ModItemsId.PAPER_CARTRIDGE,
+            Item::new,
+            new Item.Properties()
+    );
+
     public static final Item BULLET = ModItems.register(
             ModItemsId.BULLET,
             Item::new,
             new Item.Properties()
     );
-  
+
     public static final ResourceKey<CreativeModeTab> MOD_TAB_KEY = ResourceKey.create(
 		    BuiltInRegistries.CREATIVE_MODE_TAB.key(), MusketsOfValor.id("creative_tab")
     );
@@ -59,8 +68,9 @@ public class ModItems {
 		.displayItems((params, output) -> {
 			output.accept(ModItems.MUSKET);
 			output.accept(ModItems.FLINTLOCK);
-            output.accept(ModItems.BULLET);
+            output.accept(ModItems.PAPER_CARTRIDGE);
             output.accept(ModItems.BLUNDERBUSS);
+            output.accept(ModItems.BARREL);
 		})
 		.build();
 
