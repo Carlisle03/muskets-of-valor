@@ -42,6 +42,12 @@ public class ModItems {
             new Item.Properties()
     );
 
+    public static final Item BAYONET = ModItems.register(
+            ModItemsId.BAYONET,
+            Item::new,
+            new Item.Properties()
+    );
+
     public static final Item BARREL = ModItems.register(
             ModItemsId.BARREL,
             Item::new,
