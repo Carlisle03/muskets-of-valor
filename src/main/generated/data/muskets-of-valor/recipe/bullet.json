@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "multi_bench",
+  "key": {
+    "#": "minecraft:iron_ingot",
+    "n": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    " n ",
+    "n#n",
+    " n "
+  ],
+  "result": {
+    "id": "muskets-of-valor:bullet"
+  }
+}

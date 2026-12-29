@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "multi_bench",
+  "key": {
+    "#": "minecraft:flint_and_steel",
+    "B": "muskets-of-valor:barrel",
+    "b": "muskets-of-valor:bayonet",
+    "l": "#minecraft:logs"
+  },
+  "pattern": [
+    "  B",
+    "#Bb",
+    "l  "
+  ],
+  "result": {
+    "id": "muskets-of-valor:musket"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "criteria": {
+    "shotPhantom": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:phantom"
+          }
+        },
+        "killing_blow": {
+          "source_entity": {
+            "minecraft:equipment": {
+              "mainhand": {
+                "items": [
+                  "muskets-of-valor:flintlock",
+                  "muskets-of-valor:musket",
+                  "muskets-of-valor:blunderbuss"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "description": {
+      "translate": "advancement.muskets-of-valor.shotPhantom.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "muskets-of-valor:flintlock"
+    },
+    "title": {
+      "translate": "advancement.muskets-of-valor.shotPhantom"
+    }
+  },
+  "requirements": [
+    [
+      "shotPhantom"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

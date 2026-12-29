@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "muskets-of-valor:bullet",
+    "minecraft:paper",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "muskets-of-valor:paper_cartridge"
+  }
+}

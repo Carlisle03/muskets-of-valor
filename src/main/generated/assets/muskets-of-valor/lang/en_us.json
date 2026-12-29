@@ -1,0 +1,13 @@
+{
+  "advancement.muskets-of-valor.shotPhantom": "Bird Hunting",
+  "advancement.muskets-of-valor.shotPhantom.description": "Kill a phantom using a firearm",
+  "item.muskets-of-valor.barrel": "Barrel",
+  "item.muskets-of-valor.bayonet": "Bayonet",
+  "item.muskets-of-valor.blunderbuss": "Blunderbuss",
+  "item.muskets-of-valor.bullet": "Bullet",
+  "item.muskets-of-valor.flintlock": "Flintlock",
+  "item.muskets-of-valor.musket": "Musket",
+  "item.muskets-of-valor.paper_Cartridge": "Paper Cartridge",
+  "modTab.muskets-of-valor": "Muskets of Valor",
+  "tag.item.muskets-of-valor.firearms": "Firearms"
+}

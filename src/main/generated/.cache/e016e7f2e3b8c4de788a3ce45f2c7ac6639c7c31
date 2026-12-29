@@ -1,0 +1,11 @@
+// 26.3	-999999999-01-01T00:00:00	Muskets of Valor/MusketsOfValorRecipeProvider
+b4e128ad9d08e10ad9fe51316d042cca559cb002 data/muskets-of-valor/advancement/recipes/combat/blunderbuss.json
+0c09763c96b74f1735146bd36525e61da75a1d32 data/muskets-of-valor/advancement/recipes/combat/bullet.json
+d2fa2141f6c2a59a372e8311540e47995e16cd55 data/muskets-of-valor/advancement/recipes/combat/flintlock.json
+9c5782232467989ef3ce6d663271b5f17364489a data/muskets-of-valor/advancement/recipes/combat/musket.json
+9aaf7a1055ef54d127c115df36f5dd13ac1959f6 data/muskets-of-valor/advancement/recipes/misc/paper_cartridge.json
+baa7b9e4f8247890a32f4c2d1d3d1b3ce6678e2a data/muskets-of-valor/recipe/blunderbuss.json
+8fd0e2c1886811138ff312b08ffa6d430712b0cc data/muskets-of-valor/recipe/bullet.json
+d5d464d1c1ef606a50db2045963ec74c3230666f data/muskets-of-valor/recipe/flintlock.json
+e970840a6644f8bf3650d486816173a6bb6ce14f data/muskets-of-valor/recipe/musket.json
+0bd171258b9618767627e7cc08394bad83a7650b data/muskets-of-valor/recipe/paper_cartridge.json

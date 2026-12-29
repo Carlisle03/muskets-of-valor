@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "muskets-of-valor:flintlock",
+    "muskets-of-valor:musket",
+    "muskets-of-valor:blunderbuss"
+  ]
+}
