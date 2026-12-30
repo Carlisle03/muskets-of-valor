@@ -4,6 +4,11 @@ plugins {
 }
 
 repositories {
+	mavenCentral()
+	maven {
+		name = "RedlanceMinecraft"
+		url = uri("https://repo.redlance.org/public")
+	}
 }
 
 fabricApi {
@@ -30,6 +35,11 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
+	implementation("com.zigythebird.playeranim:PlayerAnimationLib:${providers.gradleProperty("pal_version").get()}") {
+		capabilities {
+			requireCapability("com.zigythebird.playeranim:PlayerAnimationLib-${providers.gradleProperty("minecraft_version").get()}-fabric")
+		}
+	}
 }
 
 tasks.processResources {
