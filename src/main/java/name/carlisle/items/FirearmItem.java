@@ -56,7 +56,7 @@ public class FirearmItem extends Item {
             }
             if (!level.isClientSide()) {
                 if (isShotgun) {
-                    if (!(user.getInventory().countItem(ModItems.BARREL) <= 12)) {
+                    if (!(user.getInventory().countItem(ModItems.PAPER_CARTRIDGE) <= 12)) {
                         consumeItem(user, ModItems.PAPER_CARTRIDGE, 12);
                         stack.set(ModComponents.GUN_AMMO, 12);
                     } else {

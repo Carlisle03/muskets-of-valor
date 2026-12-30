@@ -1,6 +1,7 @@
 package name.carlisle.client;
 
 import name.carlisle.MusketsOfValor;
+import name.carlisle.client.particle.TracerParticle;
 import name.carlisle.items.ModItems;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -29,6 +30,6 @@ public class MusketsOfValorClient implements ClientModInitializer {
 			}
 		});
 
-		ParticleProviderRegistry.getInstance().register(MusketsOfValor.TRACER, GlowParticle.ElectricSparkProvider::new);
+		ParticleProviderRegistry.getInstance().register(MusketsOfValor.TRACER, TracerParticle.Provider::new);
 	}
 }

@@ -20,6 +20,9 @@
 		],
 		"client": [
           "name.carlisle.client.MusketsOfValorClient"
+		],
+		"fabric-datagen": [
+			"name.carlisle.client.datagen.MusketsOfValorDataGenerator"
 		]
 	},
 	"mixins": [
