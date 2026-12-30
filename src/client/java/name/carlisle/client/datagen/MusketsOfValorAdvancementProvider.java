@@ -41,10 +41,11 @@ public class MusketsOfValorAdvancementProvider extends FabricAdvancementProvider
         HolderGetter<EntityType<?>> entityLookup = wrapperLookup.lookupOrThrow(Registries.ENTITY_TYPE);
         HolderGetter<Item> itemLookup = wrapperLookup.lookupOrThrow(Registries.ITEM);
         AdvancementHolder shotPhantom = Advancement.Builder.advancement()
-                .display(
+                .rootDisplay(
                         ModItems.FLINTLOCK,
                         Component.translatable("advancement.muskets-of-valor.shotPhantom"),
                         Component.translatable("advancement.muskets-of-valor.shotPhantom.description"),
+                        Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/adventure.png"),
                         AdvancementType.CHALLENGE,
                         true,
                         true,
