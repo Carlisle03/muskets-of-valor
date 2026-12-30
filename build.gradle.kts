@@ -6,6 +6,12 @@ plugins {
 repositories {
 }
 
+fabricApi {
+	configureDataGeneration() {
+		client = true
+		modId = "muskets-of-valor"
+	}
+}
 loom {
 	splitEnvironmentSourceSets()
 
